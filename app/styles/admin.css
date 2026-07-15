@@ -1,0 +1,152 @@
+/* app/styles/admin.css */
+
+:root {
+  --saas-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --saas-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --saas-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --saas-radius-md: 8px;
+  --saas-radius-lg: 12px;
+  --saas-glass-bg: rgba(255, 255, 255, 0.85);
+  --saas-glass-border: 1px solid rgba(223, 227, 232, 0.5);
+  --saas-transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --saas-accent: #000000;
+  --saas-accent-hover: #333333;
+}
+
+/* Global Background */
+.Polaris-Frame {
+  background-color: #f9fafb !important;
+}
+
+/* Premium SaaS Cards */
+.Polaris-Card {
+  border-radius: var(--saas-radius-lg) !important;
+  box-shadow: var(--saas-shadow-sm) !important;
+  border: var(--saas-glass-border) !important;
+  transition: var(--saas-transition);
+  background: #ffffff !important;
+}
+
+.Polaris-Card:hover {
+  box-shadow: var(--saas-shadow-md) !important;
+}
+
+/* Metric Cards */
+.saas-metric-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.saas-metric-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #637381;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.saas-metric-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: #212b36;
+  line-height: 1.2;
+}
+
+/* TopBar Glassmorphism */
+.Polaris-TopBar {
+  background: var(--saas-glass-bg) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-bottom: var(--saas-glass-border) !important;
+  box-shadow: none !important;
+}
+
+/* Sidebar Customization */
+.Polaris-Navigation {
+  background: #ffffff !important;
+  border-right: var(--saas-glass-border) !important;
+}
+
+.Polaris-Navigation__Item {
+  border-radius: var(--saas-radius-md) !important;
+  margin: 4px 8px !important;
+  transition: var(--saas-transition);
+}
+
+.Polaris-Navigation__Item--selected {
+  background-color: #f4f6f8 !important;
+  font-weight: 600 !important;
+}
+
+.Polaris-Navigation__Item:hover {
+  background-color: #f9fafb !important;
+}
+
+/* Buttons */
+.Polaris-Button--primary {
+  background: var(--saas-accent) !important;
+  border: none !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+  border-radius: var(--saas-radius-md) !important;
+  transition: var(--saas-transition) !important;
+}
+
+.Polaris-Button--primary:hover {
+  background: var(--saas-accent-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15) !important;
+}
+
+/* Data Tables */
+.Polaris-DataTable {
+  border-radius: var(--saas-radius-md) !important;
+  overflow: hidden;
+}
+
+.Polaris-DataTable__Cell--header {
+  background: #f9fafb !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: #637381 !important;
+}
+
+.Polaris-DataTable__TableRow:hover {
+  background-color: #fdfdfd !important;
+}
+
+/* Badges */
+.Polaris-Badge {
+  border-radius: 12px !important;
+  font-weight: 500 !important;
+  padding: 2px 8px !important;
+}
+
+/* Skeleton Loading */
+.saas-skeleton {
+  animation: pulse 1.5s infinite ease-in-out;
+  background-color: #f4f6f8;
+  border-radius: 4px;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+/* Floating Sticky Actions */
+.saas-sticky-actions {
+  position: sticky;
+  top: 60px;
+  z-index: 100;
+  background: var(--saas-glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 16px 0;
+  margin: -16px 0 16px;
+  border-bottom: var(--saas-glass-border);
+}

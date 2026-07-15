@@ -1,0 +1,4 @@
+{
+  "buildCommand": "node scripts/switch-db.js postgres && prisma generate && react-router build",
+  "outputDirectory": "build/client"
+}

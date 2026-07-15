@@ -1,0 +1,254 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:dev.sqlite"
+}
+
+model Session {
+  id        String @id
+  shop      String
+  state     String
+  isOnline  Boolean @default(false)
+  scope     String?
+  expires   DateTime?
+  accessToken String
+  userId    BigInt?
+
+  @@index([shop])
+}
+
+model MerchantProfile {
+  id               String   @id @default(cuid())
+  shop             String   @unique
+  stripeCustomerId String?
+  subscriptionTier String   @default("free") // free, pro, enterprise
+  subscriptionStatus String? // active, past_due, canceled
+  contactEmail     String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  
+  licenses         License[]
+}
+
+model Category {
+  id             String   @id @default(cuid())
+  name           String
+  slug           String   @unique
+  description    String?
+  icon           String?   // Emoji or icon name
+  image          String?   // Cloudinary cover image URL
+  color          String?   // Hex code
+  coverImage     String?
+  sortOrder      Int      @default(0)
+  status         String   @default("published") // draft, published, archived
+  
+  // SEO
+  seoTitle       String?
+  seoDescription String?
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  sections       Section[]
+
+  @@index([slug, status])
+}
+
+model Collection {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String?
+  
+  sections    Section[]
+}
+
+model Tag {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  
+  sections    Section[]
+}
+
+model Section {
+  id              String   @id @default(cuid())
+  name            String
+  slug            String   @unique
+  description     String?
+  longDescription String?
+  blockHandle     String   @unique
+
+  // Media
+  previewImage    String?
+  thumbnail       String?
+  previewVideo    String?
+  previewGif      String?
+  demoUrl         String?
+  screenshots     String?
+
+  // Commerce
+  isPremium       Boolean  @default(false)
+  price           Float    @default(0)
+  isLimitedTime   Boolean  @default(false)
+  availableUntil  DateTime?
+
+  // Code Storage
+  liquidCode      String?
+  cssCode         String?
+  jsCode          String?
+
+  // Metadata
+  version         String   @default("1.0.0")
+  status          String   @default("published") // draft, published, archived
+  isFeatured      Boolean  @default(false)
+  isNew           Boolean  @default(false)
+  features        String?
+  changelog       String?
+  compatibility   String?
+  installGuide    String?
+  relatedSlugs    String?
+  tags            Tag[]
+  
+  // SEO
+  seoTitle       String?
+  seoDescription String?
+
+  // Sorting
+  sortOrder       Int      @default(0)
+  categoryId      String
+  category        Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  
+  collections     Collection[]
+
+  // Timestamps
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  // Relations
+  installs        Install[]
+  favorites       Favorite[]
+  purchases       Purchase[]
+  versions        SectionVersion[]
+  licenses        License[]
+
+  @@index([slug, status])
+}
+
+model SectionVersion {
+  id        String   @id @default(cuid())
+  sectionId String
+  version   String
+  changelog String?
+  liquidCode String?
+  cssCode    String?
+  jsCode     String?
+  createdAt DateTime @default(now())
+  
+  section   Section  @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+}
+
+model Purchase {
+  id               String   @id @default(cuid())
+  sectionId        String
+  shop             String
+  amount           Float
+  billingId        String?  @unique
+  chargeId         String?  @unique
+  confirmationUrl  String?
+  currency         String   @default("USD")
+  status           String   @default("pending") // pending, completed, failed
+  purchasedAt      DateTime @default(now())
+  
+  section          Section  @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@unique([sectionId, shop])
+  @@index([shop, status])
+}
+
+model License {
+  id               String   @id @default(cuid())
+  sectionId        String
+  merchantProfileId String
+  shop             String
+  status           String   @default("active") // active, revoked
+  purchasedAt      DateTime @default(now())
+  
+  section          Section  @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  merchant         MerchantProfile @relation(fields: [merchantProfileId], references: [id], onDelete: Cascade)
+  
+  @@unique([sectionId, shop])
+  @@index([shop, status])
+}
+
+model Install {
+  id        String   @id @default(cuid())
+  sectionId String
+  shop      String
+  themeId   String
+  themeName String?
+  status    String
+  version   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  section   Section  @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@index([shop, status])
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  sectionId String
+  shop      String
+  createdAt DateTime @default(now())
+  section   Section  @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  @@unique([sectionId, shop])
+}
+
+model BlogPost {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  excerpt     String?
+  content     String
+  coverImage  String?
+  author      String   @default("Section Craft")
+  tags        String?
+  status      String   @default("published")
+  isFeatured  Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  
+  // SEO
+  seoTitle       String?
+  seoDescription String?
+
+  publishedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  shop      String?
+  action    String
+  details   String?
+  createdAt DateTime @default(now())
+}
+
+model GlobalSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model AnalyticsDaily {
+  id        String   @id @default(cuid())
+  date      DateTime @unique
+  views     Int      @default(0)
+  installs  Int      @default(0)
+  purchases Int      @default(0)
+  revenue   Float    @default(0)
+}
