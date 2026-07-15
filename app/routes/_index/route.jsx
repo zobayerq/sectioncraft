@@ -18,34 +18,52 @@ export default function App() {
   return (
     <div className={styles.index}>
       <div className={styles.content}>
-        <h1 className={styles.heading}>A short heading about [your app]</h1>
+        <span className={styles.badge}>Shopify Theme Extension</span>
+        <h1 className={styles.heading}>Section Craft</h1>
         <p className={styles.text}>
-          A tagline about [your app] that describes your value proposition.
+          Craft stunning Shopify pages with our library of high-converting, premium, 
+          customizable sections. Injected securely into your theme in one-click.
         </p>
+        
         {showForm && (
-          <Form className={styles.form} method="post" action="/auth/login">
-            <label className={styles.label}>
-              <span>Shop domain</span>
-              <input className={styles.input} type="text" name="shop" />
-              <span>e.g: my-shop-domain.myshopify.com</span>
-            </label>
-            <button className={styles.button} type="submit">
-              Log in
-            </button>
-          </Form>
+          <div className={styles.formCard}>
+            <Form className={styles.form} method="post" action="/auth/login">
+              <div className={styles.label}>
+                <span className={styles.labelSpan}>Shop Domain</span>
+                <input 
+                  className={styles.input} 
+                  type="text" 
+                  name="shop" 
+                  placeholder="my-shop-domain.myshopify.com"
+                  required
+                />
+                <span className={styles.hint}>e.g: store-name.myshopify.com</span>
+              </div>
+              <button className={styles.button} type="submit">
+                Install & Get Started
+              </button>
+            </Form>
+          </div>
         )}
+        
         <ul className={styles.list}>
-          <li>
-            <strong>Product feature</strong>. Some detail about your feature and
-            its benefit to your customer.
+          <li className={styles.listItem}>
+            <strong className={styles.listItemTitle}>⚡ Secure 1-Click Install</strong>
+            <p className={styles.listItemText}>
+              No code editor needed. Install blocks directly into your customizer securely using the official Shopify Theme Assets API.
+            </p>
           </li>
-          <li>
-            <strong>Product feature</strong>. Some detail about your feature and
-            its benefit to your customer.
+          <li className={styles.listItem}>
+            <strong className={styles.listItemTitle}>💎 Premium Library</strong>
+            <p className={styles.listItemText}>
+              Get access to custom-built heroes, video backgrounds, FAQ accordions, and pricing grids designed to maximize conversions.
+            </p>
           </li>
-          <li>
-            <strong>Product feature</strong>. Some detail about your feature and
-            its benefit to your customer.
+          <li className={styles.listItem}>
+            <strong className={styles.listItemTitle}>🚀 Native Performance</strong>
+            <p className={styles.listItemText}>
+              Clean, dependency-free Liquid code. Zero impact on PageSpeed metrics compared to heavy JavaScript page builder apps.
+            </p>
           </li>
         </ul>
       </div>
